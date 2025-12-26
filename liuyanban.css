@@ -1,0 +1,350 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 流体排版：文字随屏幕宽度平滑缩放 */
+h1 {
+  color: #426696;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  opacity: 0.8;
+  /* 👇 解决窄屏不换行问题 */
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+h2,
+p {
+  color: #658ec6;
+  opacity: 0.8;
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
+  text-align: center; /* 让文字水平居中 */
+}
+
+h3 {
+  color: #426696;
+  font-weight: 400;
+  opacity: 0.8;
+  font-size: clamp(1rem, 3.5vw, 1.2rem);
+}
+
+main {
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(to right top, #65dfc9, #6cdbeb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.glass {
+  width: min(90%, 800px);
+  min-height: 70vh;
+  background: linear-gradient(
+    to right bottom,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0.3)
+  );
+  border-radius: 1rem;
+  z-index: 2;
+  backdrop-filter: blur(1rem);
+  display: flex;
+  overflow: hidden;
+  flex-direction: row; /* 桌面默认左右 */
+  align-items: stretch; /* 默认等高（桌面体验好） */
+}
+
+/* 装饰圆圈：仅在大屏显示 */
+.circle1,
+.circle2 {
+  background: white;
+  background: linear-gradient(
+    to right bottom,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0.3)
+  );
+  height: 14rem;
+  width: 14rem;
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.circle1 {
+  top: 5%;
+  right: 13%;
+}
+
+.circle2 {
+  bottom: 6%;
+  left: 13%;
+}
+
+/* 桌面布局 */
+.dashboard {
+  flex: 0 0 35%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  gap: 1.2rem;
+  overflow: auto;
+}
+
+.liuyan {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* 关键：顶部对齐，不拉伸 */
+  gap: 1rem; /* 替代 space-between，控制间距 */
+  overflow: auto;
+}
+
+.user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.user .pic {
+  width: clamp(60px, 12vw, 80px);
+  height: clamp(60px, 12vw, 80px);
+  background-color: #fc8fee;
+  border-radius: 50%;
+  background-image: url(aichibi.jpg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  transition: transform 0.5s ease-out;
+  transform-origin: center; /* 防止旋转偏移 */
+}
+
+.user .pic:hover {
+  transform: rotate(180deg);
+}
+
+.links {
+  width: 100%;
+}
+
+.link {
+  display: flex;
+  margin: 0.8rem 0;
+  padding: 0.8rem 1rem;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+  justify-content: center; /* ← 直接让 h2 整体居中 */
+}
+
+.link:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.link h2 {
+  font-size: clamp(1rem, 4vw, 1.4rem);
+  letter-spacing: 2px;
+  text-align: center; /* 让文字水平居中 */
+}
+
+.pro {
+  background: linear-gradient(to right top, #65dfc9, #6cdbeb);
+  border-radius: 20px;
+  color: white;
+  padding: 1rem;
+  width: 100%;
+  text-align: center;
+  position: relative;
+}
+
+.pro img {
+  height: clamp(50px, 10vw, 80px);
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+}
+
+.status {
+  margin-bottom: 1.5rem;
+}
+
+.status h1 {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  margin-bottom: 0.5rem;
+}
+
+.status p {
+  font-size: clamp(0.8rem, 2.5vw, 1rem);
+  opacity: 0.6;
+}
+
+.status input {
+  background: linear-gradient(
+    to right bottom,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0.3)
+  );
+  border: none;
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border-radius: 2rem;
+  margin: 0.8rem 0;
+  color: #426096;
+  font-weight: 600;
+  opacity: 0.8;
+  font-size: clamp(0.9rem, 3vw, 1rem);
+}
+/* 让 textarea 和 input 样式一致 */
+.liuyan .status textarea {
+  background: linear-gradient(
+    to right bottom,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0.3)
+  );
+  border: none;
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border-radius: 2rem;
+  margin: 0.8rem 0;
+  color: #426096;
+  font-weight: 600;
+  opacity: 0.8;
+  font-size: clamp(0.9rem, 3vw, 1rem);
+  resize: vertical; /* 允许用户拖动调整高度 */
+}
+.button {
+  background: linear-gradient(
+    to right bottom,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0.3)
+  );
+  border: none;
+  width: 100px;
+  padding: 0.7rem 1rem;
+  border-radius: 2rem;
+  font-size: clamp(0.9rem, 3vw, 1rem);
+  color: #426696;
+  font-weight: 600;
+  opacity: 0.8;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.button:hover {
+  opacity: 1;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(
+    to right bottom,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.8)
+  );
+  border-radius: 1rem;
+  margin: 1rem 0;
+  padding: 1rem;
+  box-shadow: 4px 4px 12px rgba(122, 122, 122, 0.2);
+}
+
+.card-info h2 {
+  font-size: clamp(1rem, 3.5vw, 1.2rem);
+}
+
+.card-info p {
+  font-size: clamp(0.9rem, 3vw, 1rem);
+  margin-top: 0.3rem;
+}
+
+/* 📱 移动端适配：768px 以下 */
+@media (max-width: 500px) {
+  .glass {
+    flex-direction: column; /* 上下堆叠 */
+    height: auto;
+    min-height: 80vh;
+    width: 95%;
+    max-width: 98%;
+    overflow: visible;
+  }
+
+  .dashboard,
+  .liuyan {
+    width: 100%;
+    flex: none; /* 不再按比例分配 */
+    padding: 1.2rem;
+  }
+
+  .dashboard {
+    min-height: auto; /* 高度由内容决定 */
+    justify-content: flex-start; /* 顶部对齐 */
+    gap: 1rem;
+  }
+
+  /*留言框部分*/
+  .liuyan {
+    display: flex;
+    flex: 1;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  /* 减小留言区顶部间距 */
+  .status {
+    margin-bottom: 0.8rem;
+  }
+
+  /* 隐藏装饰圆圈 */
+  .circle1,
+  .circle2 {
+    display: none;
+  }
+
+  .user .pic {
+    width: 60px;
+    height: 60px;
+  }
+
+  .card {
+    padding: 0.8rem;
+  }
+
+  .status input,
+  .button {
+    font-size: 0.85rem;
+    padding: 0.7rem 1rem;
+  }
+
+  .pro h2 {
+    font-size: 0.9rem;
+  }
+}
+
+/* 📱 超小屏：480px 以下 */
+@media (max-width: 480px) {
+  .links .link h2 {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+  }
+
+  /* 可选：隐藏部分菜单项 */
+  /* 
+  .links .link:nth-child(3),
+  .links .link:nth-child(4) {
+    display: none;
+  }
+  */
+
+  .pro img {
+    display: none;
+  }
+}
